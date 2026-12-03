@@ -29,6 +29,13 @@ class User {
     'email': email,
     'address': address.toJson(),
   };
+
+  String get initials => name
+      .split(' ')
+      .where((w) => w.isNotEmpty)
+      .take(2)
+      .map((w) => w[0])
+      .join();
 }
 
 class Address {

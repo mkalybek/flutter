@@ -4,7 +4,6 @@ import 'package:users_api/core/api/api_exception.dart';
 import 'package:users_api/features/settings/settings_screen.dart';
 import 'package:users_api/features/users/user_detail_screen.dart';
 import 'package:users_api/features/users/users_model.dart';
-import 'package:users_api/utils.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -51,7 +50,7 @@ class UsersScreen extends StatelessWidget {
         itemBuilder: (context, i) {
           final user = model.visible[i];
           return ListTile(
-            leading: CircleAvatar(child: Text(initialsOf(user.name))),
+            leading: CircleAvatar(child: Text(user.initials)),
             title: Text(user.name),
             subtitle: Text(user.email),
             onTap: () => Navigator.of(context).push(
