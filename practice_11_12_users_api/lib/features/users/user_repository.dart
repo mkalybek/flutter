@@ -3,16 +3,28 @@ import 'package:users_api/core/api/api_exception.dart';
 import 'package:users_api/features/users/user.dart';
 import 'package:users_api/features/users/users_cache.dart';
 
-/// Screens ask for models and get models, or one of our exceptions.
-class UserRepository {
-  UserRepository(this._api, this._cache);
+/// A list of users, and whether it is the saved copy (no network).
+typedef UsersResult = ({List<User> items, bool fromCache});
+
+/// The contract the model depends on: users in, one of our exceptions out.
+/// The model never knows whether it got the real one or the fake.
+abstract interface class UserRepository {
+  Future<UsersResult> getAll();
+  Future<User> getById(int id);
+  Future<User> create(User draft);
+}
+
+/// The real one: the wire (ApiClient) plus the disk (UsersCache).
+class HttpUserRepository implements UserRepository {
+  HttpUserRepository(this._api, this._cache);
 
   final ApiClient _api;
   final UsersCache _cache;
 
   /// Fresh from the server (and saved), or the saved list when there is no
   /// network. Nothing saved -> the honest NoConnectionException.
-  Future<({List<User> items, bool fromCache})> getAll() async {
+  @override
+  Future<UsersResult> getAll() async {
     try {
       final fresh = await _fetch();
       await _cache.save(fresh);
@@ -35,6 +47,7 @@ class UserRepository {
     );
   }
 
+  @override
   Future<User> getById(int id) async {
     final json = await _api.get('/users/$id');
     return _parse(
@@ -44,6 +57,7 @@ class UserRepository {
   }
 
   /// The server echoes what we sent and adds the id (11).
+  @override
   Future<User> create(User draft) async {
     final json = await _api.post('/users', draft.toJson()..remove('id'));
     return _parse('users', () => User.fromJson(json as Map<String, dynamic>));

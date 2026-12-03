@@ -11,6 +11,9 @@ class AuthModel extends ChangeNotifier {
 
   bool get signedIn => _token != null;
 
+  /// For the debug-only copy button; never logged.
+  String? get token => _token;
+
   /// The fake: any password of 8+ characters (the form checks it) gives a
   /// token after one second.
   Future<void> login(String email, String password) async {

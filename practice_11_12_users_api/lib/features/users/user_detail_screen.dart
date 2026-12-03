@@ -2,7 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:users_api/core/storage/secure_store.dart';
+import 'package:provider/provider.dart';
+import 'package:users_api/features/auth/auth_model.dart';
 import 'package:users_api/features/users/user.dart';
 
 class UserDetailScreen extends StatelessWidget {
@@ -20,7 +21,8 @@ class UserDetailScreen extends StatelessWidget {
 
   /// Debug only: proves the token exists without ever logging it.
   Future<void> _copyToken(BuildContext context) async {
-    final token = await const SecureStore().readToken();
+    // From the model, not the store: a screen does not touch the disk.
+    final token = context.read<AuthModel>().token;
     await Clipboard.setData(ClipboardData(text: token ?? ''));
     if (!context.mounted) return;
     ScaffoldMessenger.of(context)

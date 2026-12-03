@@ -8,6 +8,8 @@ import 'package:users_api/features/auth/auth_model.dart';
 import 'package:users_api/features/auth/login_screen.dart';
 import 'package:users_api/features/settings/settings_model.dart';
 import 'package:users_api/features/users/user_repository.dart';
+// ignore: unused_import, used by the demo-mode line below
+import 'package:users_api/features/users/fake_user_repository.dart';
 import 'package:users_api/features/users/users_cache.dart';
 import 'package:users_api/features/users/users_model.dart';
 import 'package:users_api/features/users/users_screen.dart';
@@ -25,6 +27,10 @@ Future<void> main() async {
   final token = await store.readToken();
 
   final api = ApiClient(http.Client(), store);
+  // The only place that chooses an implementation. Demo mode (no network,
+  // two users, instantly): swap the two lines.
+  final UserRepository repo = HttpUserRepository(api, UsersCache());
+  // final UserRepository repo = FakeUserRepository();
 
   runApp(
     MultiProvider(
@@ -34,9 +40,7 @@ Future<void> main() async {
               SettingsModel(prefs, dark: dark, city: city, avatarPath: avatar),
         ),
         ChangeNotifierProvider(create: (_) => AuthModel(store, token: token)),
-        ChangeNotifierProvider(
-          create: (_) => UsersModel(UserRepository(api, UsersCache()))..load(),
-        ),
+        ChangeNotifierProvider(create: (_) => UsersModel(repo)..load()),
       ],
       child: const App(),
     ),
