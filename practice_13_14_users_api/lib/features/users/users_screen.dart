@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:users_api/core/api/api_exception.dart';
-import 'package:users_api/settings_screen.dart';
+import 'package:users_api/features/settings/settings_screen.dart';
 import 'package:users_api/features/users/user_detail_screen.dart';
 import 'package:users_api/features/users/users_model.dart';
 import 'package:users_api/utils.dart';
