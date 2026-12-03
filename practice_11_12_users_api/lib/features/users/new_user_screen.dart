@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:users_api/core/api/api_exception.dart';
+import 'package:users_api/features/settings/settings_model.dart';
 import 'package:users_api/features/users/user.dart';
 import 'package:users_api/features/users/users_model.dart';
 
@@ -16,12 +17,21 @@ class _NewUserScreenState extends State<NewUserScreen> {
   final _name = TextEditingController();
   final _username = TextEditingController();
   final _email = TextEditingController();
+  final _city = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    // Start in the city the list is filtered by, or the new user is hidden.
+    _city.text = context.read<SettingsModel>().city ?? '';
+  }
 
   @override
   void dispose() {
     _name.dispose();
     _username.dispose();
     _email.dispose();
+    _city.dispose();
     super.dispose();
   }
 
@@ -43,10 +53,10 @@ class _NewUserScreenState extends State<NewUserScreen> {
       username: _username.text.trim(),
       email: _email.text.trim(),
       phone: '',
-      address: const Address(
+      address: Address(
         street: '',
         suite: '',
-        city: '',
+        city: _city.text.trim(),
         zipcode: '',
         geo: Geo(lat: 0, lng: 0),
       ),
@@ -97,7 +107,13 @@ class _NewUserScreenState extends State<NewUserScreen> {
               controller: _email,
               decoration: const InputDecoration(labelText: 'Email'),
               keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.next,
               validator: _emailRule,
+            ),
+            TextFormField(
+              controller: _city,
+              decoration: const InputDecoration(labelText: 'City'),
+              validator: _required,
             ),
             const SizedBox(height: 16),
             FilledButton(
