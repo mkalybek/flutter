@@ -1,5 +1,5 @@
 import 'package:users_api/core/api/api_client.dart';
-import 'package:users_api/user.dart';
+import 'package:users_api/features/users/user.dart';
 
 class UserRepository {
   UserRepository(this._api);
