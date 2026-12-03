@@ -25,8 +25,8 @@ git repo**, because each is submitted as its own GitHub repo. No remotes are set
 | `practice_05_never_overflows/` | Practice 5: constraints, Expanded, ListView.separated, Stack badge, dark theme | Flutter (`never_overflows`) | done |
 | `practice_06_screens_lead/` | Practice 6: push/pop, return value, named routes, PopScope | Flutter (`screens_lead`) | done |
 | `lab_01_game_nights/` | Lab 1: "Your App", R1–R41, defended live | Flutter (`game_nights`) | done, 19 commits. Its README has the Decisions section, the R# → file map and a defence-pool cheat-sheet |
-| `practice_11_12_users_api/` | Practices 11 (real server, sealed errors, POST form) + 12 (prefs, secure token, offline cache, photo + permissions, links) + 13 redone on top (one move per commit, interface + Http/Fake repos, 10 tests, real emulator trace) | Flutter (`users_api`), JSONPlaceholder | done; tags `practice-11`, `practice-12`, `practice-13-full` (`practice-13` is taken by the stand-in below). Run on the emulator: path_provider/dart:io don't work in Chrome |
-| `practice_13_14_users_api/` | Practices 13 (feature-first, fakes, tests) + 14 (env, signing, icon, release) | Flutter (`users_api`), JSONPlaceholder | done; tags `practice-13`, `practice-14`. its first commit is a minimal flat stand-in written before P11–12 existed (no P12 cache/auth/profile); the full P11–12 app is the separate folder above |
+| `practice_11_12_users_api/` | Practices 11 (real server, sealed errors, POST form) + 12 (prefs, secure token, offline cache, photo + permissions, links) + 13 redone on top (one move per commit, interface + Http/Fake repos, 10 tests, real emulator trace) + 14 (Env, signing, icon/splash, release `releases/1.0.1+2`, gitignored) | Flutter (`users_api`, `kz.magzum.users`), JSONPlaceholder | done; tags `practice-11`, `practice-12`, `practice-13-full`, `practice-14-full` (`practice-13`/`-14` are taken by the stand-in below). Run on the emulator: path_provider/dart:io don't work in Chrome |
+| `practice_13_14_users_api/` | Practices 13 (feature-first, fakes, tests) + 14 (env, signing, icon, release) | Flutter (`users_api`), JSONPlaceholder | **superseded** by `practice_11_12_users_api` for both practices; tags `practice-13`, `practice-14`. Its first commit is a minimal flat stand-in written before P11–12 existed (no P12 cache/auth/profile); the full P11–12 app is the separate folder above |
 | `lab_02_wishlist/` | Lab 2: REST API client, R1–R45, pair work | Flutter (`wishlist`), dummyjson + MockAPI | done; tags `lab2-v1.0.0`, `lab2-v1.0.1`; 32 tests |
 | `practice_15_interview_day/` | Practice 15: INTERVIEW.md, NOTES.md, `warmups/` (3 warm-ups, `flutter run -t lib/warmupN/main.dart`) | docs + Flutter | drafts; the human parts are TODOs in NOTES.md |
 
@@ -63,7 +63,7 @@ The screenshots each lab asks for are committed in the project root (Lab 1 keeps
 - `keytool -printcert -jarfile` says "Not a signed jar file" on minSdk ≥ 24 APKs (v2 signing only). Use
   `~/Library/Android/sdk/build-tools/*/apksigner verify --print-certs`.
 - The upload key is `~/upload-keystore.jks` (alias `upload`). Its password is only in the gitignored
-  `android/key.properties` of `practice_13_14_users_api` and `lab_02_wishlist`.
+  `android/key.properties` of `practice_11_12_users_api`, `practice_13_14_users_api` and `lab_02_wishlist`.
 - The layer grep exempts `lib/main.dart`: the composition root has to build the `http.Client`.
 
 ## Producing screenshots (no device needed)
@@ -89,6 +89,7 @@ The Lab 1 screenshots instead came from `flutter build web` plus headless Chrome
 - Lab 2: create the MockAPI `wishes` resource (schema in TEAM.md) and put its host into `env/*.json`. Fill in the partner
   names in TEAM.md, work through PRs, and add the Postman screenshots to `docs/`. iOS: the Podfile needs the `PERMISSION_CAMERA=1` macro once Xcode is installed.
 - Practice 13 (full): the "Track widget rebuilds" look (TODO in NOTES.md).
+- Practice 14 (full): real phone over mobile data + phone `screenshot_about_release.png` (the committed one is from the emulator), GitHub Release v1.0.1 + `screenshot_release_page.png`. With `--split-per-abi` About shows `1.0.1 (2002)` (ABI×1000), explained in NOTES.
 - Practices 11–12: the timings and DevTools screenshots (`screenshot_timeout.png`, `screenshot_200.png`), the emulator
   permission run, and open-issue counts in NOTES.md. The two committed P12 screenshots are widget-test renders.
 - Practice 15: everything in NOTES.md marked TODO (profile, CV, recording, timed warm-ups); replace the draft stories.
