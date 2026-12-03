@@ -13,7 +13,7 @@ git repo**, because each is submitted as its own GitHub repo. No remotes are set
 | Android SDK | ✓ `~/Library/Android/sdk`: API 36, build-tools 36, emulator, AVD `flutter_pixel` (`flutter emulators --launch flutter_pixel`), licenses accepted. `flutter build apk --debug` verified. cmdline-tools is a **copy** (not a symlink) of the brew `android-commandlinetools` cask, because a symlink makes sdkmanager/avdmanager resolve the SDK root to the brew path |
 | Xcode / CocoaPods | **not installed**: install Xcode from the App Store, then run `tools/setup_needs_sudo.sh` |
 
-`tools/setup_needs_sudo.sh` holds every step that needs a password or a GUI. The user runs it, not the agent.
+`tools/emulator.command [project]` boots `flutter_pixel` (and runs the project). `tools/setup_needs_sudo.sh` holds every step that needs a password or a GUI. The user runs it, not the agent.
 
 ## Projects
 
@@ -25,7 +25,7 @@ git repo**, because each is submitted as its own GitHub repo. No remotes are set
 | `practice_05_never_overflows/` | Practice 5: constraints, Expanded, ListView.separated, Stack badge, dark theme | Flutter (`never_overflows`) | done |
 | `practice_06_screens_lead/` | Practice 6: push/pop, return value, named routes, PopScope | Flutter (`screens_lead`) | done |
 | `lab_01_game_nights/` | Lab 1: "Your App", R1–R41, defended live | Flutter (`game_nights`) | done, 19 commits. Its README has the Decisions section, the R# → file map and a defence-pool cheat-sheet |
-| `practice_11_12_users_api/` | Practices 11 (real server, sealed errors, POST form) + 12 (prefs, secure token, offline cache, photo + permissions, links) | Flutter (`users_api`), JSONPlaceholder | done; tags `practice-11`, `practice-12`. No tests (the labs add them in P13) |
+| `practice_11_12_users_api/` | Practices 11 (real server, sealed errors, POST form) + 12 (prefs, secure token, offline cache, photo + permissions, links) + 13 redone on top (one move per commit, interface + Http/Fake repos, 10 tests, real emulator trace) | Flutter (`users_api`), JSONPlaceholder | done; tags `practice-11`, `practice-12`, `practice-13-full` (`practice-13` is taken by the stand-in below). Run on the emulator: path_provider/dart:io don't work in Chrome |
 | `practice_13_14_users_api/` | Practices 13 (feature-first, fakes, tests) + 14 (env, signing, icon, release) | Flutter (`users_api`), JSONPlaceholder | done; tags `practice-13`, `practice-14`. its first commit is a minimal flat stand-in written before P11–12 existed (no P12 cache/auth/profile); the full P11–12 app is the separate folder above |
 | `lab_02_wishlist/` | Lab 2: REST API client, R1–R45, pair work | Flutter (`wishlist`), dummyjson + MockAPI | done; tags `lab2-v1.0.0`, `lab2-v1.0.1`; 32 tests |
 | `practice_15_interview_day/` | Practice 15: INTERVIEW.md, NOTES.md, `warmups/` (3 warm-ups, `flutter run -t lib/warmupN/main.dart`) | docs + Flutter | drafts; the human parts are TODOs in NOTES.md |
@@ -88,6 +88,7 @@ The Lab 1 screenshots instead came from `flutter build web` plus headless Chrome
   phone; create the GitHub Releases (Lab 2: v1.0.0 and v1.0.1) and take the screenshots the labs name.
 - Lab 2: create the MockAPI `wishes` resource (schema in TEAM.md) and put its host into `env/*.json`. Fill in the partner
   names in TEAM.md, work through PRs, and add the Postman screenshots to `docs/`. iOS: the Podfile needs the `PERMISSION_CAMERA=1` macro once Xcode is installed.
+- Practice 13 (full): the "Track widget rebuilds" look (TODO in NOTES.md).
 - Practices 11–12: the timings and DevTools screenshots (`screenshot_timeout.png`, `screenshot_200.png`), the emulator
   permission run, and open-issue counts in NOTES.md. The two committed P12 screenshots are widget-test renders.
 - Practice 15: everything in NOTES.md marked TODO (profile, CV, recording, timed warm-ups); replace the draft stories.
