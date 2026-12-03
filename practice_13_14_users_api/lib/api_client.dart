@@ -5,7 +5,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
-import 'package:users_api/api_exception.dart';
+import 'package:users_api/core/api/api_exception.dart';
 
 /// The only class that talks HTTP. Turns every failure into an [ApiException].
 class ApiClient {
