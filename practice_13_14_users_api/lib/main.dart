@@ -1,18 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:users_api/features/settings/settings_model.dart';
+import 'package:users_api/core/api/api_client.dart';
+import 'package:users_api/features/users/user_repository.dart';
 import 'package:users_api/features/users/users_model.dart';
 import 'package:users_api/features/users/users_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final settings = SettingsModel();
+  // Composition root: the only place that chooses implementations.
+  final UserRepository repo = HttpUserRepository(ApiClient(http.Client()));
+  // final UserRepository repo = FakeUserRepository(); // demo mode, no network
+  final settings = SettingsModel(SharedPreferencesAsync());
   await settings.load(); // before runApp: no flash of the wrong theme
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: settings),
-        ChangeNotifierProvider(create: (_) => UsersModel()..load()),
+        ChangeNotifierProvider(create: (_) => UsersModel(repo)..load()),
       ],
       child: const UsersApp(),
     ),

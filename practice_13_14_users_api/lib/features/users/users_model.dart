@@ -1,11 +1,12 @@
 import 'package:flutter/foundation.dart';
-import 'package:users_api/core/api/api_client.dart';
 import 'package:users_api/core/api/api_exception.dart';
 import 'package:users_api/features/users/user.dart';
 import 'package:users_api/features/users/user_repository.dart';
 
 class UsersModel extends ChangeNotifier {
-  final _repo = HttpUserRepository(ApiClient());
+  UsersModel(this._repo);
+
+  final UserRepository _repo;
 
   bool loading = false;
   ApiException? error;

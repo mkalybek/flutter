@@ -2,7 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsModel extends ChangeNotifier {
-  final _prefs = SharedPreferencesAsync();
+  SettingsModel(this._prefs);
+
+  final SharedPreferencesAsync _prefs;
 
   bool dark = false;
 

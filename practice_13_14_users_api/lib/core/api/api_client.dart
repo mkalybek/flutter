@@ -9,8 +9,8 @@ import 'package:users_api/core/api/api_exception.dart';
 
 /// The only class that talks HTTP. Turns every failure into an [ApiException].
 class ApiClient {
-  ApiClient({http.Client? client, this.host = 'jsonplaceholder.typicode.com'})
-    : _client = client ?? http.Client();
+  // The client arrives from outside so tests can pass a MockClient.
+  ApiClient(this._client, {this.host = 'jsonplaceholder.typicode.com'});
 
   final http.Client _client;
   final String host;
