@@ -1,14 +1,15 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:users_api/core/api/api_client.dart';
+import 'package:users_api/core/env.dart';
 import 'package:users_api/core/storage/secure_store.dart';
 import 'package:users_api/features/auth/auth_model.dart';
 import 'package:users_api/features/auth/login_screen.dart';
 import 'package:users_api/features/settings/settings_model.dart';
 import 'package:users_api/features/users/user_repository.dart';
-// ignore: unused_import, used by the demo-mode line below
 import 'package:users_api/features/users/fake_user_repository.dart';
 import 'package:users_api/features/users/users_cache.dart';
 import 'package:users_api/features/users/users_model.dart';
@@ -26,18 +27,30 @@ Future<void> main() async {
   const store = SecureStore();
   final token = await store.readToken();
 
-  final api = ApiClient(http.Client(), store);
-  // The only place that chooses an implementation. Demo mode (no network,
-  // two users, instantly): swap the two lines.
-  final UserRepository repo = HttpUserRepository(api, UsersCache());
-  // final UserRepository repo = FakeUserRepository();
+  // Debug only: a host a tester picked in Settings. kDebugMode is a const,
+  // so in a release build this line (and the switch) is compiled out.
+  final devHost = kDebugMode ? await prefs.getString('devHost') : null;
+
+  // The only place that chooses an implementation; the build decides which:
+  // flutter run --dart-define=USE_FAKES=true -> two users, no network.
+  final UserRepository repo = Env.useFakes
+      ? FakeUserRepository()
+      : HttpUserRepository(
+          ApiClient(http.Client(), store, host: devHost ?? Env.host),
+          UsersCache(),
+        );
 
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(
-          create: (_) =>
-              SettingsModel(prefs, dark: dark, city: city, avatarPath: avatar),
+          create: (_) => SettingsModel(
+            prefs,
+            dark: dark,
+            city: city,
+            avatarPath: avatar,
+            devHost: devHost,
+          ),
         ),
         ChangeNotifierProvider(create: (_) => AuthModel(store, token: token)),
         ChangeNotifierProvider(create: (_) => UsersModel(repo)..load()),
