@@ -1,4 +1,4 @@
-package kz.magzum.users_api
+package kz.magzum.users
 
 import io.flutter.embedding.android.FlutterActivity
 

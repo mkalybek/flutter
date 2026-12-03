@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:users_api/features/about/about_screen.dart';
 import 'package:users_api/features/settings/settings_model.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -16,6 +17,12 @@ class SettingsScreen extends StatelessWidget {
             title: const Text('Dark mode'),
             value: settings.dark,
             onChanged: context.read<SettingsModel>().setDark,
+          ),
+          ListTile(
+            title: const Text('About'),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
+            ),
           ),
         ],
       ),

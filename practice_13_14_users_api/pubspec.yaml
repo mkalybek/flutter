@@ -1,7 +1,7 @@
 name: users_api
-description: "A new Flutter project."
+description: "Users directory: a REST client for JSONPlaceholder (Practices 11-14)."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.13.5
@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   http: ^1.6.0
+  package_info_plus: ^10.2.2
   provider: ^6.1.5+1
   shared_preferences: ^2.5.6
 
@@ -17,6 +18,8 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.8
 
 flutter:
   uses-material-design: true

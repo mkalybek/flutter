@@ -31,3 +31,10 @@ type 'double' is not a subtype of type 'String' in type cast            <- 1. th
 because `fromJson` cannot show an error. The repository turns the `TypeError` into `BadResponseException`, which the screen already shows.
 Reproduced in `test/features/users/user_test.dart` (TypeError from `Geo.fromJson`). The new behaviour is asserted in
 `test/features/users/user_repository_test.dart` ("lat as a number -> BadResponseException").
+
+## Practice 14
+
+### Level 1 — what `1.0.0+1` means
+`1.0.0` is the **versionName** (`CFBundleShortVersionString` on iOS). People read it in the store and on the About screen.
+`+1` is the **versionCode** (`CFBundleVersion`). Only the store reads it, as an integer that must go up on **every**
+upload, or the store rejects the build. Gradle reads both from pubspec through `flutter.versionCode` / `flutter.versionName`.
