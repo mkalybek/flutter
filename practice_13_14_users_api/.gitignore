@@ -46,3 +46,11 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Secrets: never committed (Practice 14)
+*.jks
+*.keystore
+android/key.properties
+env/*.local.json
+# Release archives: APK + symbols are per build, kept outside git
+releases/
