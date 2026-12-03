@@ -10,7 +10,7 @@ import 'package:users_api/features/settings/settings_model.dart';
 import 'package:users_api/features/settings/settings_screen.dart';
 import 'package:users_api/features/users/new_user_screen.dart';
 import 'package:users_api/features/users/users_model.dart';
-import 'package:users_api/features/users/widgets/stale_banner.dart';
+import 'package:users_api/features/users/widgets/offline_banner.dart';
 import 'package:users_api/features/users/widgets/user_list.dart';
 
 class UsersScreen extends StatelessWidget {
@@ -44,7 +44,7 @@ class UsersScreen extends StatelessWidget {
           : switch (m.error) {
               null => Column(
                 children: [
-                  if (m.fromCache) StaleBanner(onRetry: m.load),
+                  if (m.fromCache) OfflineBanner(onRetry: m.load),
                   Expanded(child: UserList(m.inCity(city), onRefresh: m.load)),
                 ],
               ),

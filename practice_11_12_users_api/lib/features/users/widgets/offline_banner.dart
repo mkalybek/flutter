@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 /// Shown only when the list is the saved copy.
-class StaleBanner extends StatelessWidget {
-  const StaleBanner({super.key, required this.onRetry});
+class OfflineBanner extends StatelessWidget {
+  const OfflineBanner({super.key, required this.onRetry});
 
   final VoidCallback onRetry;
 
