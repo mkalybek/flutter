@@ -1,0 +1,37 @@
+import 'package:flutter/foundation.dart';
+import 'package:users_api/api_client.dart';
+import 'package:users_api/api_exception.dart';
+import 'package:users_api/user.dart';
+import 'package:users_api/user_repository.dart';
+
+class UsersModel extends ChangeNotifier {
+  final _repo = UserRepository(ApiClient());
+
+  bool loading = false;
+  ApiException? error;
+  List<User> items = [];
+  String query = '';
+
+  List<User> get visible => [
+    for (final u in items)
+      if (u.name.toLowerCase().contains(query.toLowerCase())) u,
+  ];
+
+  Future<void> load() async {
+    loading = true;
+    error = null;
+    notifyListeners();
+    try {
+      items = await _repo.getAll();
+    } on ApiException catch (e) {
+      error = e;
+    }
+    loading = false;
+    notifyListeners();
+  }
+
+  void search(String value) {
+    query = value;
+    notifyListeners();
+  }
+}
