@@ -25,13 +25,16 @@ git repo**, because each is submitted as its own GitHub repo. No remotes are set
 | `practice_05_never_overflows/` | Practice 5: constraints, Expanded, ListView.separated, Stack badge, dark theme | Flutter (`never_overflows`) | done |
 | `practice_06_screens_lead/` | Practice 6: push/pop, return value, named routes, PopScope | Flutter (`screens_lead`) | done |
 | `lab_01_game_nights/` | Lab 1: "Your App", R1–R41, defended live | Flutter (`game_nights`) | done, 19 commits. Its README has the Decisions section, the R# → file map and a defence-pool cheat-sheet |
+| `practice_13_14_users_api/` | Practices 13 (feature-first, fakes, tests) + 14 (env, signing, icon, release) | Flutter (`users_api`), JSONPlaceholder | done; tags `practice-13`, `practice-14`. Practices 11–12 were never built, so its first commit is a minimal flat stand-in (no P12 cache/auth/profile) |
+| `lab_02_wishlist/` | Lab 2: REST API client, R1–R45, pair work | Flutter (`wishlist`), dummyjson + MockAPI | done; tags `lab2-v1.0.0`, `lab2-v1.0.1`; 32 tests |
+| `practice_15_interview_day/` | Practice 15: INTERVIEW.md, NOTES.md, `warmups/` (3 warm-ups, `flutter run -t lib/warmupN/main.dart`) | docs + Flutter | drafts; the human parts are TODOs in NOTES.md |
 
 Every project passes `flutter analyze` (or `dart analyze`) with "No issues found!", and `dart format .` leaves no diff.
 The screenshots each lab asks for are committed in the project root (Lab 1 keeps them in `screenshots/`).
 
 ## Rules the labs enforce (keep them when editing)
 
-- **No packages** beyond the SDK and `flutter_lints`/`lints`.
+- **No packages** beyond the SDK and `flutter_lints`/`lints` (Practices 2–6, Lab 1; from Practice 13 on, the labs require packages).
 - `analyze` must stay clean and `dart format .` must be run. Use trailing commas.
 - `lib/main.dart` stays **under 40 lines** (Practices 3–6). Starter code given in a lab is pasted as-is.
 - **No literal colours** (`Colors.*`/`Color(...)`) except the single `seedColor`. **No typed font sizes**: use
@@ -54,6 +57,13 @@ The screenshots each lab asks for are committed in the project root (Lab 1 keeps
 - The repo hooks block `curl` and `gh api .../contents` for GitHub URLs. Fetch Google Fonts TTFs through the CSS API:
   `curl -A "Mozilla/4.0" "https://fonts.googleapis.com/css2?family=<Name>"`, then download the `.ttf` URL it returns.
 - zsh doesn't word-split `$var`, so `set -- $pair` loops break. Use `${pair%%:*}`.
+- REST Countries v3 is deprecated (301 to an error JSON). Lab 2 uses dummyjson (`/products/search`, `/auth/login`).
+- `permission_handler` 13.x needs compileSdk 37; the SDK has API 36, so Lab 2 pins `^12.0.1`.
+- `keytool -printcert -jarfile` says "Not a signed jar file" on minSdk ≥ 24 APKs (v2 signing only). Use
+  `~/Library/Android/sdk/build-tools/*/apksigner verify --print-certs`.
+- The upload key is `~/upload-keystore.jks` (alias `upload`). Its password is only in the gitignored
+  `android/key.properties` of `practice_13_14_users_api` and `lab_02_wishlist`.
+- The layer grep exempts `lib/main.dart`: the composition root has to build the `http.Client`.
 
 ## Producing screenshots (no device needed)
 
@@ -73,5 +83,10 @@ The Lab 1 screenshots instead came from `flutter build web` plus headless Chrome
 - Practice 5: run the "remove Expanded" experiment and write the real overflow pixel count N into the TODO comment in
   `lib/contact_card.dart`.
 - Push each folder to its own GitHub repo.
+- Practice 14 / Lab 2: back up `~/upload-keystore.jks` and its password off the laptop; install the release APK on a real
+  phone; create the GitHub Releases (Lab 2: v1.0.0 and v1.0.1) and take the screenshots the labs name.
+- Lab 2: create the MockAPI `wishes` resource (schema in TEAM.md) and put its host into `env/*.json`. Fill in the partner
+  names in TEAM.md, work through PRs, and add the Postman screenshots to `docs/`. iOS: the Podfile needs the `PERMISSION_CAMERA=1` macro once Xcode is installed.
+- Practice 15: everything in NOTES.md marked TODO (profile, CV, recording, timed warm-ups); replace the draft stories.
 - Lab 1: the domain (board game nights) was chosen by the agent. Know the code well enough to change it in 10 minutes
   offline, and use the defence cheat-sheet in `lab_01_game_nights/README.md` to practise.

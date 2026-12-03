@@ -49,6 +49,9 @@ Put ⭐ on the ones that took more than 40 s out loud.
 
 ## Three stories
 
+> **Drafts.** The bug below is the *planted* one from `docs/trace.md`, and the regret is an example. The lab asks for real
+> stories from your semester, so swap in your own and keep the five-beat shape.
+
 ### A bug in five beats
 - **Symptom:** the catalogue showed a red error screen for one search ("monopod") and worked for every other search.
 - **Wrong first guess:** a network problem, so I checked Wi-Fi and the host.
