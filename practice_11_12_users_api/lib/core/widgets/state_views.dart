@@ -1,13 +1,5 @@
 import 'package:flutter/material.dart';
 
-class LoadingView extends StatelessWidget {
-  const LoadingView({super.key});
-
-  @override
-  Widget build(BuildContext context) =>
-      const Center(child: CircularProgressIndicator());
-}
-
 /// A message, and a Retry when retrying can help.
 class MessageView extends StatelessWidget {
   const MessageView({super.key, required this.message, this.onRetry});
