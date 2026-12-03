@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:users_api/core/api/api_exception.dart';
+import 'package:users_api/core/widgets/generic_error.dart';
 import 'package:users_api/core/widgets/loading_view.dart';
 import 'package:users_api/core/widgets/message_view.dart';
 import 'package:users_api/core/widgets/offline.dart';
 import 'package:users_api/core/widgets/server_error.dart';
-import 'package:users_api/core/widgets/state_views.dart';
 import 'package:users_api/features/settings/settings_model.dart';
 import 'package:users_api/features/settings/settings_screen.dart';
 import 'package:users_api/features/users/new_user_screen.dart';
