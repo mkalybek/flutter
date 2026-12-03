@@ -79,3 +79,56 @@ the stored values then become unreadable. Treat a failed read as "signed out".
 ### Screenshots
 `screenshot_offline_banner.png` and `screenshot_permission_dialog.png` were rendered from the real widgets in a widget test
 (no device here). Replace them with emulator screenshots if the teacher wants device screenshots.
+
+## Practice 13
+
+### Level 1 — the tree
+The app was feature-first from Practice 11 (`lib/core/`, `lib/features/<name>/`), so the moves were the files that still held
+more than one class: `state_views.dart` (five views) became one file per class in `core/widgets/`, the row inside `UserList`
+became `widgets/user_tile.dart`, and `StaleBanner` was renamed `OfflineBanner`. One move per commit; `git log --oneline` shows them.
+`tool/check_layers.sh` prints nothing. Broken on purpose: an `import 'package:http/http.dart'` in `users_screen.dart`
+compiles and runs, and the script prints `lib/features/users/users_screen.dart`. The compiler has no opinion about layers.
+(`main.dart` is exempt from the http grep: the composition root builds the one `http.Client`.)
+
+### Level 2 — the arrange step
+`grep -rn "HttpUserRepository(" lib/` prints the one call in `main.dart` plus the constructor's own declaration line in
+`user_repository.dart`, which no grep can avoid.
+**Against the old model, which built its own repository, the first line of "NoConnection sets error" I cannot write is the
+arrange step: there is no way to hand the model a repository that fails, because the model never asks for one.**
+Demo mode: swap the two `repo` lines in `main.dart` → no network, two users, instantly.
+
+### Level 3 — a red test, read top-down
+Emptying the catch in `UsersModel.load` (`catch (e) {}`) turns exactly one test red:
+```
+UsersModel.load NoConnection sets error [E]
+  Expected: <Instance of 'NoConnectionException'>
+    Actual: <null>
+  test/features/users/users_model_test.dart 24:7
+```
+The name says which rule, Expected/Actual say how it broke, the line says where to look.
+
+### Level 4 — why widgets, not `_buildX()` methods
+A widget can be `const` (skipped on rebuild) and has its own rebuild scope and `BuildContext`; a method re-runs with its parent every time.
+A widget also shows up by name in DevTools and can be pumped alone in a test; a method cannot.
+_TODO: run the app with "Track widget rebuilds" once and look at `UsersErrorView`, `EmptyView`, `CityFilterRow` by name._
+
+### Level 5 — the planted trace (real run on the Android emulator)
+Planted: `FakeUserRepository.getAll` returned user 1 parsed from JSON with `"lat": -37.3159` (a number). The app's output:
+```
+E/flutter: Unhandled Exception: type 'double' is not a subtype of type 'String' in type cast   <- 1. the message
+E/flutter: #0  new Geo.fromJson (package:users_api/features/users/user.dart:112:35)           <- 2. my first frame: line 112, column 35
+E/flutter: #1  new Address.fromJson (package:users_api/features/users/user.dart:92:14)
+E/flutter: #2  new User.fromJson (package:users_api/features/users/user.dart:41:24)
+E/flutter: #3  FakeUserRepository.getAll (package:users_api/features/users/fake_user_repository.dart:76:26)
+E/flutter: <asynchronous suspension>                                                          <- 3. the path: the await in load()
+E/flutter: #4  UsersModel.load (package:users_api/features/users/users_model.dart:38:22)
+E/flutter: <asynchronous suspension>
+```
+- **The data:** user 1, field `address.geo.lat`, sent as a JSON number; column 35 is the `as String` in `json['lat'] as String`.
+- **The path:** `UsersModel.load` → `getAll` → `User.fromJson` → `Address.fromJson` → `Geo.fromJson`. The model catches only `ApiException`, so
+  a `TypeError` passes it and becomes an unhandled exception.
+- **Why `#0` is the right place to throw and the wrong place to fix:** `Geo.fromJson` is where the false claim about the server is
+  noticed, but it cannot know what the screen should do about it; the repository owns the contract with the server, so it maps
+  the throw to `BadResponseException` and the screen shows the generic error instead of crashing.
+- Reproduced in `user_test.dart` (`Geo.fromJson` throws `TypeError`) and asserted at the repository level in `user_repository_test.dart`
+  (`getById` throws `BadResponseException`). `HttpUserRepository._parse` already did this mapping; only the fake skipped it.
