@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:users_api/features/about/about_screen.dart';
 import 'package:users_api/features/auth/auth_model.dart';
 import 'package:users_api/features/profile/profile_screen.dart';
 import 'package:users_api/features/settings/settings_model.dart';
@@ -41,6 +42,13 @@ class SettingsScreen extends StatelessWidget {
             title: const Text('Profile photo'),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: const Text('About'),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
             ),
           ),
           ListTile(
