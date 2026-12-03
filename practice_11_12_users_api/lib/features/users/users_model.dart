@@ -14,6 +14,19 @@ class UsersModel extends ChangeNotifier {
   ApiException? error;
   bool loading = false;
 
+  /// The list is the saved copy because the network is gone.
+  bool fromCache = false;
+
+  /// The city filter from Settings; null shows everyone.
+  List<User> inCity(String? city) => city == null
+      ? items
+      : [
+          for (final u in items)
+            if (u.address.city == city) u,
+        ];
+
+  List<String> get cities => {for (final u in items) u.address.city}.toList();
+
   /// A POST is in flight: Save is disabled, a double tap sends one request.
   bool saving = false;
 
@@ -22,7 +35,9 @@ class UsersModel extends ChangeNotifier {
     error = null;
     notifyListeners();
     try {
-      items = await _repo.getAll();
+      final result = await _repo.getAll();
+      items = result.items;
+      fromCache = result.fromCache;
     } on ApiException catch (e) {
       error = e;
     } finally {

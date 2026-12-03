@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:users_api/core/api/api_exception.dart';
 import 'package:users_api/core/widgets/state_views.dart';
+import 'package:users_api/features/settings/settings_model.dart';
+import 'package:users_api/features/settings/settings_screen.dart';
 import 'package:users_api/features/users/new_user_screen.dart';
 import 'package:users_api/features/users/users_model.dart';
+import 'package:users_api/features/users/widgets/stale_banner.dart';
 import 'package:users_api/features/users/widgets/user_list.dart';
 
 class UsersScreen extends StatelessWidget {
@@ -12,8 +15,19 @@ class UsersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = context.watch<UsersModel>();
+    final city = context.watch<SettingsModel>().city;
     return Scaffold(
-      appBar: AppBar(title: const Text('Users')),
+      appBar: AppBar(
+        title: Text(city == null ? 'Users' : 'Users in $city'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+            ),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => Navigator.of(
           context,
@@ -24,7 +38,12 @@ class UsersScreen extends StatelessWidget {
           ? const LoadingView()
           // Exhaustive: ApiException is sealed, so there is no default.
           : switch (m.error) {
-              null => UserList(m.items, onRefresh: m.load),
+              null => Column(
+                children: [
+                  if (m.fromCache) StaleBanner(onRetry: m.load),
+                  Expanded(child: UserList(m.inCity(city), onRefresh: m.load)),
+                ],
+              ),
               NoConnectionException() => Offline(onRetry: m.load),
               NotFoundException() || UnauthorizedException() =>
                 const MessageView(message: 'Not available'),

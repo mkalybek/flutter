@@ -1,14 +1,30 @@
 import 'package:users_api/core/api/api_client.dart';
 import 'package:users_api/core/api/api_exception.dart';
 import 'package:users_api/features/users/user.dart';
+import 'package:users_api/features/users/users_cache.dart';
 
 /// Screens ask for models and get models, or one of our exceptions.
 class UserRepository {
-  UserRepository(this._api);
+  UserRepository(this._api, this._cache);
 
   final ApiClient _api;
+  final UsersCache _cache;
 
-  Future<List<User>> getAll() async {
+  /// Fresh from the server (and saved), or the saved list when there is no
+  /// network. Nothing saved -> the honest NoConnectionException.
+  Future<({List<User> items, bool fromCache})> getAll() async {
+    try {
+      final fresh = await _fetch();
+      await _cache.save(fresh);
+      return (items: fresh, fromCache: false);
+    } on NoConnectionException {
+      final saved = await _cache.load();
+      if (saved == null) rethrow;
+      return (items: saved, fromCache: true);
+    }
+  }
+
+  Future<List<User>> _fetch() async {
     final json = await _api.get('/users');
     return _parse(
       'users',

@@ -6,21 +6,32 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:users_api/core/api/api_exception.dart';
+import 'package:users_api/core/storage/secure_store.dart';
 
 /// The only class that knows http exists. It answers with decoded JSON or
 /// throws one of our [ApiException]s; never a Response, never a status code.
 class ApiClient {
-  ApiClient(this._client, {this.host = 'jsonplaceholder.typicode.com'});
+  ApiClient(
+    this._client,
+    this._store, {
+    this.host = 'jsonplaceholder.typicode.com',
+  });
 
   final http.Client _client;
+  final SecureStore _store;
   final String host;
 
-  /// Headers in one place.
-  Map<String, String> get _headers => {'Accept': 'application/json'};
+  /// Headers in one place. The token is added here: the repository never sees
+  /// it, the screen never sees the header, and it is never logged.
+  Future<Map<String, String>> _headers() async => {
+    'Accept': 'application/json',
+    if (await _store.readToken() case final t?) 'Authorization': 'Bearer $t',
+  };
 
   Future<Object?> get(String path) async {
     final uri = Uri.https(host, path);
-    final r = await _send(() => _client.get(uri, headers: _headers));
+    final headers = await _headers();
+    final r = await _send(() => _client.get(uri, headers: headers));
     _check(r);
     return _decode(r);
   }
@@ -28,10 +39,11 @@ class ApiClient {
   /// POST JSON; jsonplaceholder answers 201 Created.
   Future<Object?> post(String path, Map<String, dynamic> body) async {
     final uri = Uri.https(host, path);
+    final headers = await _headers();
     final r = await _send(
       () => _client.post(
         uri,
-        headers: {..._headers, 'Content-Type': 'application/json'},
+        headers: {...headers, 'Content-Type': 'application/json'},
         body: jsonEncode(body),
       ),
     );
