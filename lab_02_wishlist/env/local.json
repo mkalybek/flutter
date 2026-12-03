@@ -1,0 +1,6 @@
+{
+  "ENV": "local",
+  "API_HOST": "dummyjson.com",
+  "COLLECTION_HOST": "example.mockapi.io",
+  "COLLECTION_PREFIX": "/api/v1"
+}
