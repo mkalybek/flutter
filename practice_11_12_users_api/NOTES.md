@@ -132,3 +132,51 @@ E/flutter: <asynchronous suspension>
   the throw to `BadResponseException` and the screen shows the generic error instead of crashing.
 - Reproduced in `user_test.dart` (`Geo.fromJson` throws `TypeError`) and asserted at the repository level in `user_repository_test.dart`
   (`getById` throws `BadResponseException`). `HttpUserRepository._parse` already did this mapping; only the fake skipped it.
+
+## Practice 14
+
+### Level 1 — what `1.0.1+2` means
+`1.0.1` is the **versionName** (`CFBundleShortVersionString` on iOS): people read it in the store and on the About screen.
+`+2` is the **versionCode** (`CFBundleVersion`): only the store reads it, as an integer that must go up on **every** upload,
+or the store rejects the build. Gradle reads both from pubspec through `flutter.versionCode` / `flutter.versionName`, so
+`pubspec.yaml` is the one file to edit. applicationId: `kz.magzum.users` (was `kz.magzum.users_api`; Android sees a new app).
+**Why About says `1.0.1 (2002)` on the split APK:** `--split-per-abi` makes Flutter's Gradle plugin add `abi × 1000` to the
+versionCode (arm64-v8a = 2), so the three APKs have distinct codes for the store. The `.aab` and a non-split APK carry `2`.
+
+### Level 2 — the upload key
+- The same upload key as before, `~/upload-keystore.jks` (alias `upload`), outside the project: it is the same app
+  (`kz.magzum.users`), and updates must be signed with the same key. `android/key.properties` points to it; both are gitignored.
+  **Back it up** somewhere that is not this laptop: _where: TODO (you)_.
+- Signed release, checked with `apksigner verify --print-certs` (`keytool -printcert -jarfile` prints "Not a signed jar file"
+  because minSdk ≥ 24 builds are signed with APK Signature Scheme v2 only, and keytool reads only v1 JAR signatures):
+  ```
+  Signer #1 certificate DN: CN=Magzum, OU=Mobile Development, O=KBTU, L=Almaty, C=KZ
+  Signer #1 certificate SHA-256 digest: e96c993ee5e564e3512f0a2fb81c98864ebc09026c036da46d321e047ad9607a
+  ```
+- With my committed key and applicationId, a classmate could sign their own APK as an "update" of my app; Android would
+  install it over mine and give it my app's data. Play App Signing changes this: Google holds the real app-signing key, and
+  mine is only an **upload** key, which Google can reset if it leaks.
+- Scrub a file from history: `git filter-repo --invert-paths --path android/key.properties`, then `git push --force --all`.
+  And treat the key as burned anyway: rotate it.
+- `git log --all --diff-filter=A --name-only | grep -e jks -e key.properties` prints nothing.
+
+### Level 3 — the developer host switch
+`String.fromEnvironment` is a **compile-time** constant: its value is baked in when the app is built and cannot change while
+the app runs. A tester who wants another host at runtime needs a value read at runtime, from `shared_preferences`
+(`devHost`, read in `main()` before `runApp`). It is behind `kDebugMode`, a const, so the tile and the read are compiled out
+of release (checked: Settings in the release build has no "Developer" tile). In a user's hands it would be a way to point
+the app at a hostile server (a man in the middle) or simply break it.
+
+### Level 5 — the release
+- `flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols --dart-define-from-file=env/prod.json`
+- Sizes: `app-arm64-v8a-release.apk` **17.9 MB** vs `app-debug.apk` **155 MB** (debug has the JIT, every ABI, no tree shaking).
+  `app-release.aab` 52.4 MB: a bundle for the store, which builds per-device APKs from it; it cannot be installed directly.
+- Archived in `releases/1.0.1+2/` (gitignored): the arm64 APK + `symbols/`. Without the symbols an obfuscated crash log shows
+  frames like `#0 a.b (…)` with no file names; they come back with
+  `flutter symbolize -i crash.txt -d releases/1.0.1+2/symbols/app.android-arm64.symbols`.
+- Installed **from the file** (`adb install` of the arm64 APK) on the Android emulator: icon "U" and name "Users" on the home screen,
+  the list loads (INTERNET is in the main manifest), About says `1.0.1 (2002) · release · prod · jsonplaceholder.typicode.com`
+  (`screenshot_about_release.png`, emulator).
+- _TODO (you): the same on a real phone over mobile data (first launch, airplane mode → saved list, Take photo with a denied
+  permission, rotate), then replace `screenshot_about_release.png` with the phone's; the GitHub Release v1.0.1 with the arm64 APK
+  and `screenshot_release_page.png`._
