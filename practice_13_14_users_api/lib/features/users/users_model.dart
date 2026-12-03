@@ -5,7 +5,7 @@ import 'package:users_api/features/users/user.dart';
 import 'package:users_api/features/users/user_repository.dart';
 
 class UsersModel extends ChangeNotifier {
-  final _repo = UserRepository(ApiClient());
+  final _repo = HttpUserRepository(ApiClient());
 
   bool loading = false;
   ApiException? error;
