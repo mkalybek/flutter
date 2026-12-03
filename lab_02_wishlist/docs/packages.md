@@ -11,7 +11,7 @@ Data from pub.dev on 2026-12-03. Every package is from a verified publisher, sco
 | path_provider | ^2.1.6 | flutter.dev | 2026-06-15 | mobile + desktop | 160/160 | 5 | First-party; gives the documents directory for the cache and the photo. |
 | url_launcher | ^6.3.3 | flutter.dev | 2026-10-02 | all 6 | 160/160 | 7 | First-party; opens the product link in the browser. |
 | image_picker | ^1.2.4 | flutter.dev | 2026-10-06 | all 6 | 160/160 | 7 | First-party; camera for the profile photo. |
-| permission_handler | ^13.0.2 | baseflow.com | 2026-09-04 | android, ios, windows, web | 160/160 | 6 | The standard way to see every permission status, including permanentlyDenied. |
+| permission_handler | ^12.0.1 | baseflow.com | 2026-06-01 | android, ios, windows, web | 160/160 | 6 | The standard way to see every permission status, including permanentlyDenied. Pinned to 12.x because 13.x needs compileSdk 37 and our SDK has 36. |
 | package_info_plus | ^10.2.2 | fluttercommunity.dev | 2026-10-01 | all 6 | 150/160 | 9 | Version and build number for the About screen. |
 | flutter_launcher_icons (dev) | ^0.14.4 | fluttercommunity.dev | 2025-06-10 | mobile + desktop | 150/160 | 7 | Dev-only generator; nothing ships in the app. |
 | flutter_native_splash (dev) | ^2.4.8 | jonhanson.net | 2026-05-29 | android, ios, web | 150/160 | 10 | Dev-only generator for the native splash, Android 12 included. |
