@@ -39,5 +39,11 @@ void main() {
 
       expect(() => User.fromJson(json), throwsA(isA<TypeError>()));
     });
+
+    test('the planted bug: lat as a number throws TypeError', () {
+      final json = {'lat': -37.3159, 'lng': '81.1496'};
+
+      expect(() => Geo.fromJson(json), throwsA(isA<TypeError>()));
+    });
   });
 }
