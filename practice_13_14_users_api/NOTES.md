@@ -38,3 +38,9 @@ Reproduced in `test/features/users/user_test.dart` (TypeError from `Geo.fromJson
 `1.0.0` is the **versionName** (`CFBundleShortVersionString` on iOS). People read it in the store and on the About screen.
 `+1` is the **versionCode** (`CFBundleVersion`). Only the store reads it, as an integer that must go up on **every**
 upload, or the store rejects the build. Gradle reads both from pubspec through `flutter.versionCode` / `flutter.versionName`.
+
+### Level 3 — the developer host switch
+`String.fromEnvironment` is a **compile-time** constant: its value is baked in when the app is built and cannot change
+while the app runs. A tester who wants a different host at runtime needs a value read at runtime, from
+`shared_preferences`. It is behind `kDebugMode` (a const, so the tile is compiled out of release). A user who
+points their app at another host would get a broken app, or a man in the middle.
